@@ -1,0 +1,277 @@
+{
+  "schema": 2,
+  "sources": [
+    {
+      "id": "src-1",
+      "name": "Wordfence",
+      "url": "https://www.wordfence.com/blog",
+      "type": "Investigación",
+      "topics": "WordPress, plugins, temas, alojamiento",
+      "priority": "Alta",
+      "enabled": true,
+      "checked": "2026-11-20",
+      "checkScope": "Página consultada manualmente",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-2",
+      "name": "cPanel · Security",
+      "url": "https://support.cpanel.net/hc/en-us/sections/360007088193-Security",
+      "type": "Fabricante",
+      "topics": "cPanel, EasyApache, PHP, NGINX",
+      "priority": "Alta",
+      "enabled": true,
+      "checked": "2026-11-20",
+      "checkScope": "Página consultada manualmente",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-3",
+      "name": "Fortinet · PSIRT Blogs",
+      "url": "https://www.fortinet.com/blog/psirt-blogs",
+      "type": "Fabricante",
+      "topics": "FortiGate, FortiOS, VPN",
+      "priority": "Alta",
+      "enabled": true,
+      "checked": "2026-11-20",
+      "checkScope": "Página consultada manualmente",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-4",
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/category/cyber-security/",
+      "type": "Medio",
+      "topics": "Ciberseguridad general",
+      "priority": "Alta",
+      "enabled": true,
+      "checked": "2026-11-20",
+      "checkScope": "Página consultada manualmente",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-5",
+      "name": "Plesk · Security",
+      "url": "https://support.plesk.com/hc/en-us/sections/43383903365655-Security",
+      "type": "Fabricante",
+      "topics": "Plesk, PHP, NGINX, hosting",
+      "priority": "Alta",
+      "enabled": true,
+      "checked": "2026-11-20",
+      "checkScope": "Página consultada manualmente",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-6",
+      "name": "NGINX · Security advisories",
+      "url": "https://nginx.org/en/security_advisories.html",
+      "type": "Fabricante",
+      "topics": "NGINX, HTTP/2, HTTP/3",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-7",
+      "name": "PHP · Noticias y versiones",
+      "url": "https://www.php.net/",
+      "type": "Proyecto",
+      "topics": "PHP",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-8",
+      "name": "Apache · Security",
+      "url": "https://httpd.apache.org/security/",
+      "type": "Proyecto",
+      "topics": "Apache HTTP Server",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-9",
+      "name": "Ubuntu · Security notices",
+      "url": "https://ubuntu.com/security/notices",
+      "type": "Distribución",
+      "topics": "Ubuntu, paquetes",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-10",
+      "name": "Debian · Security tracker",
+      "url": "https://security-tracker.debian.org/tracker/",
+      "type": "Distribución",
+      "topics": "Debian, paquetes",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-11",
+      "name": "AlmaLinux · Errata",
+      "url": "https://errata.almalinux.org/",
+      "type": "Distribución",
+      "topics": "AlmaLinux, paquetes",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-12",
+      "name": "CISA · KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "type": "Organismo",
+      "topics": "Explotación conocida, general",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-13",
+      "name": "CVE · Registros",
+      "url": "https://www.cve.org/",
+      "type": "Registro",
+      "topics": "CVE, general",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    },
+    {
+      "id": "src-14",
+      "name": "Cyderes · Howler Cell",
+      "url": "https://www.cyderes.com/howler-cell",
+      "type": "Investigación",
+      "topics": "Amenazas, malware, VPN",
+      "priority": "Normal",
+      "enabled": true,
+      "checked": "",
+      "checkScope": "Registro de catálogo; pendiente de consulta",
+      "collection": "No configurada"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "nginx-http2",
+      "title": "NGINX / HTTP/2: noticia vinculada a dos CVE",
+      "technology": "NGINX",
+      "cves": [
+        "CVE-2026-123007",
+        "CVE-2026-123633"
+      ],
+      "verdict": "Contrastado con fabricante",
+      "patchStatus": "Disponible",
+      "checked": "2026-11-20",
+      "publication": "2026-11-18",
+      "summary": "Un fallo en el servidor web puede permitir que alguien ejecute código sin iniciar sesión. Actualizar WordPress o sus plugins no corrige el servidor NGINX.",
+      "impact": "Riesgo para los sitios y los datos accesibles al proceso de NGINX. Tener una versión afectada no prueba que el servidor haya sufrido una intrusión.",
+      "applicability": "Pendiente en los 16 activos: faltan paquetes completos, proveedor y configuración HTTP/2. No se asigna afectación automáticamente por el titular.",
+      "patch": "NGINX original: 1.30.7 o 1.31.9. Plesk: 18.0.82 Update 4 o 18.0.81 Update 9 para sw-nginx y sw-cp-server. cPanel publica ea-nginx 1.31.9. Confirmar el paquete de cada proveedor antes de actuar.",
+      "technical": "CVE-2026-123007: corrupción de memoria en control de flujo HTTP/2. CVE-2026-123633: uso de memoria liberada en HTTP/2, con reenvío a backend. La ejecución inicial utiliza los permisos del trabajador. Obtener root requiere condiciones adicionales o una escalada independiente. Los backports pueden mantener números de versión antiguos.",
+      "contrast": "La publicación de Wordfence identifica los dos CVE y remite a NGINX. El aviso de NGINX confirma las versiones corregidas; Plesk y cPanel documentan sus propios paquetes. Cambio frente a la revisión anterior: el parche de Plesk ya figura publicado.",
+      "unknown": "No se ha verificado la instalación ni el reinicio en nuestros servidores. Las distintas publicaciones no constituyen vulnerabilidades adicionales.",
+      "sources": [
+        {
+          "label": "Wordfence · noticia contrastada",
+          "url": "https://www.wordfence.com/blog/2026/11/nginx-http2-vulnerabilities-wordpress/",
+          "role": "Publicación de contexto"
+        },
+        {
+          "label": "NGINX · versiones corregidas",
+          "url": "https://nginx.org/en/security_advisories.html",
+          "role": "Fuente primaria"
+        },
+        {
+          "label": "Plesk · paquetes y versiones del panel",
+          "url": "https://support.plesk.com/hc/en-us/articles/45139407796119",
+          "role": "Fabricante del paquete"
+        },
+        {
+          "label": "cPanel · ea-nginx",
+          "url": "https://support.cpanel.net/hc/en-us/articles/45136220741399",
+          "role": "Fabricante del paquete"
+        }
+      ]
+    },
+    {
+      "id": "php-releases",
+      "title": "PHP: del anuncio al parche publicado",
+      "technology": "PHP",
+      "cves": [],
+      "verdict": "Parche confirmado por proveedor",
+      "patchStatus": "Disponible",
+      "checked": "2026-11-20",
+      "publication": "2026-11-19",
+      "summary": "Ya hay actualizaciones de PHP publicadas para Plesk. Hay que comprobar todas las versiones que utilizan las webs y el propio panel.",
+      "impact": "La severidad máxima anunciada es crítica. No implica que cualquier configuración sea explotable: hay que revisar las condiciones de cada fallo.",
+      "applicability": "Los intérpretes usados por cada sitio no están inventariados. No se confirma afectación ni corrección por activo.",
+      "patch": "Plesk documenta PHP 8.5.13, 8.4.28, 8.3.37 y 8.2.36 para sitios, y actualizaciones del panel 18.0.82 Update 4 o 18.0.81 Update 9. Revisar la rama y el paquete completo.",
+      "technical": "El changelog de PHP detalla las correcciones por rama. Esta ficha agrupa el lanzamiento, no representa un CVE único ni una lista exhaustiva de fallos. Las versiones PHP de sistema, sitio y motor del panel son componentes distintos.",
+      "contrast": "El aviso inicial anunciaba un lanzamiento. El artículo de Plesk consultado ahora declara paquetes corregidos publicados. Se separa la existencia del parche de su instalación efectiva.",
+      "unknown": "Falta desglosar las vulnerabilidades individuales del lanzamiento y contrastar las configuraciones afectadas. No se reutilizan los CVE de octubre como si fueran este lanzamiento.",
+      "sources": [
+        {
+          "label": "Plesk · lanzamiento y tabla de paquetes",
+          "url": "https://support.plesk.com/hc/en-us/articles/45146523211671",
+          "role": "Fabricante del paquete"
+        },
+        {
+          "label": "PHP · changelog por versión",
+          "url": "https://www.php.net/ChangeLog-8.php",
+          "role": "Fuente primaria"
+        }
+      ]
+    },
+    {
+      "id": "fortigate-credentials",
+      "title": "FortiGate: credenciales VPN y campaña tcherber",
+      "technology": "FortiGate",
+      "cves": [],
+      "verdict": "Informe original consultado",
+      "patchStatus": "Sin parche específico para credenciales",
+      "checked": "2026-11-19",
+      "publication": "2026-11-17",
+      "summary": "Una contraseña VPN robada o débil puede permitir entrar en la red como un usuario legítimo. Este aviso trata de una campaña, no de un nuevo fallo exclusivo de equipos en alta disponibilidad.",
+      "impact": "Acceso no autorizado, reconocimiento interno y despliegue de malware. Cambiar una contraseña no elimina una intrusión ya establecida.",
+      "applicability": "No hay dispositivos FortiGate inventariados en este conjunto. Su presencia y el uso de VPN siguen pendientes.",
+      "patch": "Para este mecanismo no existe un parche que invalide por sí solo las credenciales robadas. Revisar MFA, cuentas, sesiones y registros; mantener el firmware actualizado por separado.",
+      "technical": "Cyderes relaciona credenciales FortiGate, herramientas de acceso VPN y operaciones de malware. No se asigna un CVE artificial ni se equipara todo el caso a otros incidentes como FortiBleed.",
+      "contrast": "La afirmación se contrastó con la investigación original de Cyderes. El catálogo de Fortinet PSIRT Blogs queda añadido como fuente adicional; no se presenta su página general como validación específica de tcherber.",
+      "unknown": "No se han revisado nuestros accesos VPN ni hay evidencia de compromiso en los datos disponibles.",
+      "sources": [
+        {
+          "label": "Cyderes · investigación original",
+          "url": "https://www.cyderes.com/howler-cell/exposing-tcherber",
+          "role": "Investigación primaria"
+        }
+      ]
+    }
+  ],
+  "consultations": [],
+  "serverExtra": {},
+  "news": [],
+  "collection": {
+    "enabled": true,
+    "intervalMinutes": 60
+  }
+}

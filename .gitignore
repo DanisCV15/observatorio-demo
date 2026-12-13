@@ -1,0 +1,16 @@
+data/
+*.tmp
+Observatorio.lnk
+config.local.json
+/inventory.js
+e2e/node_modules/
+chat-config.json
+/node_modules/
+*.lnk
+*.log
+.env*
+*credenciales*
+.superpowers/
+*.antes-*
+# Copias de la configuración local hechas a mano (contienen IPs y hashes)
+config.local.json.bak*

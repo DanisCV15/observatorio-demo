@@ -1,0 +1,52 @@
+# Observatorio: panel de vulnerabilidades con consultas SSH de solo lectura.
+# La instala deploy/instalar.sh en /etc/systemd/system/observatorio.service. No la edites allí:
+# cambia este archivo en el repositorio y vuelve a ejecutar instalar.sh.
+[Unit]
+Description=Observatorio (panel de vulnerabilidades, consultas SSH de solo lectura)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=observatorio
+Group=observatorio
+WorkingDirectory=/opt/observatorio
+Environment=HOME=/var/lib/observatorio
+Environment=NODE_ENV=production
+# Node.js 22 de Plesk (el del sistema es más antiguo y no se toca).
+Environment=PATH=/opt/plesk/node/22/bin:/usr/bin:/bin
+ExecStart=/opt/plesk/node/22/bin/node /opt/observatorio/preview.cjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+# Endurecimiento: el código (/opt/observatorio), la clave SSH, el certificado, el espacio de trabajo y el
+# resto del sistema quedan de solo lectura para el servicio; solo puede escribir en sus datos
+# (/var/lib/observatorio/datos, enlazada como /opt/observatorio/data).
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/observatorio/datos
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+LockPersonality=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# Ni los sitios ni la configuración de Plesk le hacen falta: invisibles aunque sean legibles por todos.
+InaccessiblePaths=-/var/www/vhosts -/etc/psa -/usr/local/psa -/var/lib/psa -/var/qmail
+
+[Install]
+WantedBy=multi-user.target

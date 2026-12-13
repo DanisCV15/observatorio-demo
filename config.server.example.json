@@ -1,0 +1,38 @@
+{
+  "_comentario": "Plantilla para el servidor Plesk (AlmaLinux). deploy/instalar.sh la copia como /opt/observatorio/config.local.json (root:observatorio 640). config.local.json no se sube a Git. Genera passwordHash con node tools/fijar-contrasena.cjs; no escribas nunca la contraseña en claro. Los datos del servicio van en /var/lib/observatorio/datos (enlazada como data/). Guía: docs/Despliegue-Plesk.md.",
+  "port": 8765,
+  "_comentarioWorkspace": "inventoryBaseline y queryDir son relativas a workspaceRoot: copia allí el inventario base y las consultas fijas (root:observatorio, 640).",
+  "workspaceRoot": "/var/lib/observatorio/espacio",
+  "listen": { "host": "192.0.2.10", "port": 8765 },
+  "tls": {
+    "cert": "/var/lib/observatorio/tls/observatorio.crt",
+    "key": "/var/lib/observatorio/tls/observatorio.key"
+  },
+  "auth": { "enabled": true, "passwordHash": "RELLENAR", "sessionHours": 12 },
+  "allowedHosts": ["192.0.2.10:8765"],
+  "sshUser": "inventario_ro",
+  "maxConcurrentSessions": 3,
+  "excludeIpPrefixes": ["192.168.0.0/16"],
+  "inventoryBaseline": "outputs/inventario-seguridad-AAAA-MM-DD/inventario-seguridad.json",
+  "queryDir": "outputs/inventario-seguridad-AAAA-MM-DD",
+  "_comentarioSsh": "ssh_config y known_hosts los genera tools/exportar-ssh.cjs en el PC; con la clave id_inventario van a /var/lib/observatorio/.ssh/ (root:observatorio, 640).",
+  "credentialsFile": "/var/lib/observatorio/.ssh/ssh_config",
+  "ssh": {
+    "executor": "node",
+    "binary": "/usr/bin/ssh",
+    "knownHosts": "/var/lib/observatorio/.ssh/known_hosts"
+  },
+  "schedule": { "fullInventory": { "enabled": true, "hour": 3, "timeZone": "Europe/Madrid" } },
+  "ai": {
+    "enabled": false,
+    "mode": "api",
+    "api": { "model": "claude-opus-5-5", "effort": "high", "maxSearches": 5, "maxFetches": 5 }
+  },
+  "_comentarioIA": "API de Claude: crea /var/lib/observatorio/datos/claude-api-key (propietario observatorio, chmod 600) con la clave y pon ai.enabled en true. Lo que sale va seudonimizado (seudonimos.cjs).",
+  "approvedHosts": [],
+  "criticality": {},
+  "queryHashes": {},
+  "_comentarioCorreo": "Para avisos por correo: \"email\": { \"enabled\": true, ..., \"passwordFile\": \"/var/lib/observatorio/datos/smtp-password\" } y crea el archivo con node tools/fijar-correo.cjs como usuario observatorio.",
+  "notifications": { "windows": false, "email": false, "minPriority": "alta" },
+  "confirmation": { "auto": true }
+}

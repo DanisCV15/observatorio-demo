@@ -1,0 +1,13 @@
+{
+  "name": "observatorio-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas de interfaz de Observatorio con Microsoft Edge (excepción acotada a ADR-0001: solo desarrollo, fuera de la app).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node run.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.0"
+  }
+}

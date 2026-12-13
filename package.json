@@ -1,0 +1,15 @@
+{
+  "name": "observatorio",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Panel local de inventario y vulnerabilidades con confirmación en servidor de solo lectura",
+  "scripts": {
+    "start": "node preview.cjs",
+    "test": "node check.cjs && node check-ai.cjs && node check-anadir-servidor.cjs && node check-association.cjs && node check-auth.cjs && node check-casos.cjs && node check-config.cjs && node check-confirm.cjs && node check-cvss.cjs && node check-deploy.cjs && node check-dormidos.cjs && node check-executor.cjs && node check-fallos.cjs && node check-https.cjs && node check-news.cjs && node check-osv.cjs && node check-partial.cjs && node check-specific.cjs && node check-scheduler.cjs && node check-seudonimos.cjs && node check-ssh-runner.cjs && node check-storage.cjs && node check-triage.cjs && node check-version-assessment.cjs && node check-version-properties.cjs && node check-versions.cjs",
+    "e2e": "node e2e/run.cjs",
+    "capturas": "node e2e/capturas.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

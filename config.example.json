@@ -1,0 +1,37 @@
+{
+  "_comentario": "Copia este archivo como config.local.json y rellénalo. config.local.json no se sube a Git. Las rutas son relativas a la raíz del espacio de trabajo (dos carpetas por encima de la app).",
+  "port": 8765,
+  "_comentarioPlataforma": "Opcionales (workspaceRoot, listen, tls, auth, allowedHosts, schedule, ai, ssh): en Windows no hace falta tocarlos. Para un servidor Linux parte de config.server.example.json.",
+  "sshUser": "inventario_ro",
+  "maxConcurrentSessions": 3,
+  "_comentarioExcludeIpPrefixes": "Servidores que nunca se revisan por SSH. Notación CIDR (\"192.168.0.0/16\", \"fd00::/8\") u octetos completos terminados en punto (\"192.168.\"). Otro formato impide arrancar.",
+  "excludeIpPrefixes": ["192.168.0.0/16"],
+  "inventoryBaseline": "outputs/inventario-seguridad-AAAA-MM-DD/inventario-seguridad.json",
+  "queryDir": "outputs/inventario-seguridad-AAAA-MM-DD",
+  "credentialsFile": "boveda/credenciales.txt",
+  "sshPath": "C:\\WINDOWS\\System32\\OpenSSH\\ssh.exe",
+  "plinkPath": "C:\\Program Files\\PuTTY\\plink.exe",
+  "approvedHosts": ["203.0.113.10"],
+  "passwordHosts": {
+    "_comentario": "Solo para servidores que todavía no admiten clave SSH. Pásalos a clave en cuanto sea posible.",
+    "EJEMPLO": {
+      "hostKey": "SHA256:..."
+    }
+  },
+  "criticality": {
+    "_comentario": "alta | media | baja. Sin valor se considera media.",
+    "EJEMPLO": "alta"
+  },
+  "queryHashes": {
+    "_comentario": "Se genera con node tools/actualizar-huellas.cjs (o Actualizar-Huellas.ps1 en Windows). Una consulta cuya huella no coincide no se ejecuta."
+  },
+  "notifications": {
+    "windows": true,
+    "email": false,
+    "minPriority": "alta"
+  },
+  "confirmation": {
+    "_comentario": "auto: true confirma sola por SSH los hallazgos pendientes (cada 12 h por servidor). Solo true o false, sin comillas; si falta, queda desactivada.",
+    "auto": false
+  }
+}

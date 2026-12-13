@@ -1,0 +1,6 @@
+{
+  "_comentario": "Copia este archivo como chat-config.json con el identificador del chat de Codex autorizado. chat-config.json no se sube a Git.",
+  "threadId": "00000000-0000-0000-0000-000000000000",
+  "mode": "codex-queue",
+  "enabled": false
+}
